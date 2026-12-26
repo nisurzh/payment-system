@@ -1,0 +1,17 @@
+TAP version 13
+# GET 200; POST 201 id=3 number=1003 New; POST 400; POST/GET 500; GET empty []; rejected writes did not change count.
+# Subtest: Mock: list, create 201, validation 400, simulated 500, empty list
+ok 1 - Mock: list, create 201, validation 400, simulated 500, empty list
+  ---
+  duration_ms: 3515.383415
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3632.688667

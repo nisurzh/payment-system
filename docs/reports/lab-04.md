@@ -38,5 +38,24 @@ App.vue
 
 ![Страница создания заявки](../lab-04-screens/new.png)
 
+### Структура исходного кода на этапе ЛР4
+
+```text
+src/
+├── App.vue
+├── main.js
+├── router.js
+├── paymentsStore.js
+├── components/
+│   ├── AppHeader.vue
+│   └── PaymentTable.vue
+└── pages/
+    ├── PaymentList.vue
+    ├── PaymentNew.vue
+    └── Login.vue
+```
+
+Таблица получает массив через props, источник — paymentsStore.js.
+
 ### Вывод
 В результате лабораторной работы интерфейс разделён на отдельные компоненты и страницы. Настроены три маршрута Vue Router. Список заявок хранится в общем реактивном массиве и передаётся таблице через props.

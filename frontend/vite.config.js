@@ -7,7 +7,7 @@ function mockApi(env) {
   return {
     name: 'payment-mock-api',
     configureServer(server) {
-      if (env.VITE_USE_MOCK === 'false') return
+      if (env.VITE_USE_MOCK !== 'true') return
       server.middlewares.use(async (req, res, next) => {
         if (req.url?.split('?')[0] !== '/api/payment-requests') return next()
         const options = {

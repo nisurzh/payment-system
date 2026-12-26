@@ -65,7 +65,7 @@ textarea:focus-visible {
 }
 
 main {
-  max-width: 1000px;
+  max-width: 1320px;
   margin: 28px auto;
   padding: 0 16px;
 }
@@ -113,7 +113,7 @@ label {
   margin-top: 6px;
 }
 
-input, textarea {
+input, textarea, select {
   font: inherit;
   padding: 10px;
   border: 1px solid #9aa8bb;

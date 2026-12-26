@@ -2,8 +2,10 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { addItem } from '../paymentsStore.js'
-import { createPayment } from '../api/payments.js'
+import { createPayment, getCounterparties } from '../api/payments.js'
 
+import { mockMode } from '../services/auth.js'
+const counterparties = ref([]), directoryReady = ref(mockMode)
 const router = useRouter()
 const titleInput = ref(null)
 const submitting = ref(false)
@@ -20,8 +22,12 @@ const apiError = ref('')
 // Только для проверки серверного отказа 400; в обычном режиме false.
 const testServerValidation = import.meta.env.VITE_TEST_SERVER_VALIDATION === 'true' 
 
-onMounted(() => {
+onMounted(async () => {
   titleInput.value?.focus()
+  if (!mockMode) {
+    try { counterparties.value = await getCounterparties(); directoryReady.value = true }
+    catch (e) { apiError.value = e.message; if (e.status === 401) await router.push('/login') }
+  }
 })
 
 function validate() {
@@ -84,6 +90,7 @@ async function onCreate() {
   } catch (e) {
     apiError.value = e.message || 'Не удалось создать заявку'
     if (e.status === 400) errors.value = e.errors || {}
+    if (e.status === 401) await router.push('/login')
   } finally {
     submitting.value = false
   }
@@ -109,7 +116,11 @@ async function onCreate() {
       </span>
 
       <label for="counterpartyId">ID контрагента</label>
-      <input
+      <select v-if="!mockMode" id="counterpartyId" v-model.number="form.counterpartyId" :disabled="!directoryReady">
+        <option value="" disabled>Выберите контрагента</option>
+        <option v-for="c in counterparties" :key="c.id" :value="c.id">{{ c.name }} ({{ c.id }})</option>
+      </select>
+      <input v-else
         id="counterpartyId"
         name="counterpartyId"
         type="number"
@@ -148,7 +159,7 @@ async function onCreate() {
       </span>
 
       <p v-if="apiError" class="error" role="alert">{{ apiError }}</p>
-      <button type="submit" :disabled="submitting">
+      <button type="submit" :disabled="submitting || !directoryReady">
         {{ submitting ? 'Создаём…' : 'Создать заявку' }}
       </button>
 
